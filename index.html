@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terreiro do Axé - Consultas aos Orixás | Pai de Santo da Bahia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --dourado: #D4AF37;
+            --dourado-claro: #F4D03F;
+            --roxo-escuro: #1a0b2e;
+            --roxo-medio: #2d1b4e;
+            --roxo-claro: #4a2c7a;
+            --branco: #ffffff;
+            --verde: #27ae60;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--roxo-escuro);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--dourado), var(--dourado-claro));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, var(--dourado), #b8952e);
+            color: var(--roxo-escuro);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            background: radial-gradient(ellipse at center, var(--roxo-medio) 0%, var(--roxo-escuro) 70%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--dourado);
+            color: var(--dourado-claro);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--dourado-claro) 50%, var(--dourado) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .price-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 2px solid var(--dourado);
+            border-radius: 20px;
+            padding: 30px 50px;
+            display: inline-block;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 5px;
+        }
+        
+        .new-price {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--dourado-claro);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            line-height: 1;
+        }
+        
+        .price-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 10px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--verde), #1e8449);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.4);
+            animation: fadeInUp 1s ease 0.8s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: buttonShine 2s infinite;
+        }
+        
+        @keyframes buttonShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.6);
+        }
+        
+        .whatsapp-icon {
+            width: 28px;
+            height: 28px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, var(--roxo-escuro) 0%, var(--roxo-medio) 100%);
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dourado-claro);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dourado), var(--dourado-claro));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--dourado-claro);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 5%;
+            background: var(--roxo-escuro);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about::before {
+            content: '✦';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--dourado);
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+        }
+        
+        .highlight {
+            color: var(--dourado-claro);
+            font-weight: 600;
+        }
+        
+        /* Orixas Section */
+        .orixas {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, var(--roxo-medio) 0%, var(--roxo-escuro) 100%);
+        }
+        
+        .orixas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .orixa-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .orixa-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: scale(1.05);
+            border-color: var(--dourado);
+        }
+        
+        .orixa-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .orixa-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--dourado-claro);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .orixa-card p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 5%;
+            background: var(--roxo-escuro);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--dourado);
+            border-radius: 0 20px 20px 0;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--dourado);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            line-height: 1.7;
+            padding-top: 20px;
+        }
+        
+        .testimonial-author {
+            color: var(--dourado-claro);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: var(--dourado-claro);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            padding: 100px 5%;
+            text-align: center;
+            background: radial-gradient(ellipse at center, var(--roxo-medio) 0%, var(--roxo-escuro) 70%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--dourado);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 100px;
+        }
+        
+        .countdown-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--dourado-claro);
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .urgency-text {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            background: #0d0518;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .price-box {
+                padding: 25px 30px;
+            }
+            
+            .new-price {
+                font-size: 3rem;
+            }
+            
+            .cta-button {
+                padding: 16px 35px;
+                font-size: 1rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+        
+        .floating-whatsapp::after {
+            content: 'Consulte Agora';
+            position: absolute;
+            right: 80px;
+            background: white;
+            color: var(--roxo-escuro);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .floating-whatsapp:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">⚡ Terreiro do Axé</div>
+        <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20aproveitar%20a%20promoção%20de%20fim%20de%20ano%20da%20consulta%20por%20R$%2069%2C00" class="nav-cta" target="_blank">Agendar Consulta</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🎄 Promoção Especial de Fim de Ano 🎄</div>
+            <h1>Consulta aos Orixás<br>com Pai de Santo da Bahia</h1>
+            <p>Receba a orientação espiritual que você precisa através dos Orixás. Tradição, respeito e axé de verdade direto da Bahia para sua vida.</p>
+            
+            <div class="price-box">
+                <div class="old-price">De R$ 150,00</div>
+                <div class="new-price">R$ 69</div>
+                <div class="price-label">Consulta completa com 3 perguntas</div>
+            </div>
+            
+            <br>
+            
+            <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20agendar%20minha%20consulta%20com%20o%20Pai%20de%20Santo%20na%20promoção%20de%20R$%2069%2C00%20(3%20perguntas)" class="cta-button" target="_blank">
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Consultar Agora no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">O que você recebe na consulta</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🔮</span>
+                <h3>3 Perguntas Detalhadas</h3>
+                <p>Faça até 3 perguntas sobre amor, trabalho, saúde, família ou qualquer área da sua vida. Respostas claras e diretas através dos Orixás.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🌿</span>
+                <h3>Tradição da Bahia</h3>
+                <p>Pai de Santo com anos de experiência e formação tradicional baiana. Respeito, autenticidade e verdadeiro axé.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Orientação Espiritual</h3>
+                <p>Receba conselhos, revelações e caminhos espirituais para transformar sua vida com a bênção dos Orixás.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>Atendimento Direto</h3>
+                <p>Consulta realizada diretamente pelo WhatsApp, no conforto da sua casa, com total privacidade e sigilo.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">🕯️</span>
+                <h3>Trabalhos Espirituais</h3>
+                <p>Se necessário, indicação de trabalhos espirituais específicos para sua situação, sempre com transparência.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="feature-icon">💫</span>
+                <h3>Axé Garantido</h3>
+                <p>Atendimento sério, responsável e com compromisso real com seu bem-estar espiritual e evolução.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-content">
+            <h2 class="section-title">Pai de Santo da Bahia</h2>
+            <p class="about-text">
+                Com <span class="highlight">raízes profundas na tradição baiana</span>, nosso Pai de Santo carrega o axé de gerações de conhecimento espiritual. Formado nos terreiros tradicionais da Bahia, dedica sua vida a <span class="highlight">ajudar pessoas</span> a encontrarem seus caminhos através da sabedoria dos Orixás.
+            </p>
+            <p class="about-text">
+                Cada consulta é realizada com <span class="highlight">respeito, seriedade e compromisso</span>. Aqui você não encontrará promessas vazias, mas sim orientação espiritual verdadeira, baseada na tradição e no conhecimento ancestral.
+            </p>
+            <p class="about-text">
+                <span class="highlight">Axé é energia, é força, é vida.</span> E é com esse axé que atendemos cada pessoa que busca nossa orientação.
+            </p>
+        </div>
+    </section>
+
+    <!-- Orixas Section -->
+    <section class="orixas">
+        <h2 class="section-title">Orixás que atendemos</h2>
+        <div class="orixas-grid">
+            <div class="orixa-card">
+                <span class="orixa-emoji">🌊</span>
+                <h4>Oxalá</h4>
+                <p>Pai criador, paz e sabedoria</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">🌊</span>
+                <h4>Yemanjá</h4>
+                <p>Mãe das águas, fertilidade</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">🔥</span>
+                <h4>Xangô</h4>
+                <p>Justiça, verdade, equilíbrio</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">🌪️</span>
+                <h4>Oxóssi</h4>
+                <p>Caça, prosperidade, caminhos</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">💚</span>
+                <h4>Oxum</h4>
+                <p>Amor, riqueza, fertilidade</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">⚡</span>
+                <h4>Iansã</h4>
+                <p>Força, transformação, ventos</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">🌾</span>
+                <h4>Nanã</h4>
+                <p>Mãe ancestral, sabedoria</p>
+            </div>
+            <div class="orixa-card">
+                <span class="orixa-emoji">🍯</span>
+                <h4>Obaluaê</h4>
+                <p>Cura, renovação, saúde</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Quem já consultou, recomenda</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">A consulta mudou minha vida! O Pai de Santo foi muito atencioso e as respostas foram claras e precisas. Recomendo de olhos fechados!</p>
+                <p class="testimonial-author">— Maria Silva, São Paulo</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">Fiz minhas 3 perguntas e fiquei impressionada com a precisão. Senti muita paz e segurança. O axé é verdadeiro!</p>
+                <p class="testimonial-author">— Ana Costa, Rio de Janeiro</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">Melhor consulta que já fiz. Atendimento sério, respeitoso e muito esclarecedor. Voltarei mais vezes com certeza!</p>
+                <p class="testimonial-author">— Carlos Santos, Minas Gerais</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2 class="section-title">Não perca essa oportunidade!</h2>
+        <p class="urgency-text">⚠️ Promoção válida apenas até o fim do ano! ⚠️</p>
+        
+        <div class="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Dias</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Seg</span>
+            </div>
+        </div>
+        
+        <div class="price-box" style="margin-bottom: 40px;">
+            <div class="old-price">De R$ 150,00</div>
+            <div class="new-price">R$ 69</div>
+            <div class="price-label">3 perguntas • Consulta completa</div>
+        </div>
+        
+        <br>
+        
+        <a href="https://wa.me/5500000000000?text=Olá!%20Quero%20garantir%20minha%20consulta%20na%20promoção%20de%20fim%20de%20ano%20por%20R$%2069%2C00!" class="cta-button" target="_blank">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Garantir Minha Consulta Agora
+        </a>
+        
+        <p style="margin-top: 30px; color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+            ✅ Atendimento rápido &nbsp;•&nbsp; ✅ 100% Sigiloso &nbsp;•&nbsp; ✅ Pagamento facilitado
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">
+            <strong style="color: var(--dourado-claro);">Terreiro do Axé</strong> — Tradição e respeito aos Orixás<br>
+            Consultas espirituais com Pai de Santo da Bahia<br>
+            © 2024 Todos os direitos reservados
+        </p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5500000000000?text=Olá!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta!" class="floating-whatsapp" target="_blank" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Countdown Timer - até o fim do ano
+        function updateCountdown() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const endOfYear = new Date(year, 11, 31, 23, 59, 59);
+            
+            const diff = endOfYear - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Animação de entrada dos cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .orixa-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
